@@ -1,0 +1,2482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>For My Hon — A Second Chance</title>
+
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&family=Parisienne&display=swap');
+
+:root{
+  --bg:#120d0f;
+  --bg2:#1d1115;
+  --paper:#f5eee5;
+  --ink:#2d2020;
+  --rose:#c9858e;
+  --gold:#d8b27c;
+  --muted:#cbb9b2;
+  --line:rgba(245,238,229,.15);
+}
+
+*{
+  box-sizing:border-box;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--paper);
+  font-family:"DM Sans",sans-serif;
+  overflow-x:hidden;
+}
+
+button{
+  font:inherit;
+}
+
+#stars{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:0;
+  overflow:hidden;
+}
+
+.star{
+  position:absolute;
+  width:2px;
+  height:2px;
+  border-radius:50%;
+  background:#fff;
+  opacity:.35;
+  animation:twinkle 3s infinite ease-in-out;
+}
+
+@keyframes twinkle{
+  50%{
+    opacity:.08;
+    transform:scale(.6);
+  }
+}
+
+section{
+  position:relative;
+  z-index:1;
+  min-height:100vh;
+  width:100%;
+  padding:90px 24px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.container{
+  width:min(1050px,100%);
+  margin:auto;
+}
+
+.center{
+  text-align:center;
+}
+
+.eyebrow{
+  letter-spacing:.28em;
+  text-transform:uppercase;
+  font-size:11px;
+  color:var(--gold);
+}
+
+h1,h2,h3{
+  font-family:"Cormorant Garamond",serif;
+  font-weight:500;
+  margin:0;
+}
+
+h1{
+  font-size:clamp(55px,10vw,115px);
+  line-height:.86;
+}
+
+h2{
+  font-size:clamp(42px,7vw,76px);
+  line-height:.95;
+}
+
+h3{
+  font-size:30px;
+}
+
+p{
+  line-height:1.8;
+  color:var(--muted);
+}
+
+.script{
+  font-family:"Parisienne",cursive;
+  color:var(--rose);
+  font-size:clamp(30px,5vw,50px);
+}
+
+.btn{
+  border:1px solid rgba(216,178,124,.45);
+  background:rgba(255,255,255,.04);
+  color:var(--paper);
+  padding:14px 23px;
+  border-radius:999px;
+  cursor:pointer;
+  transition:.3s;
+  margin-top:25px;
+}
+
+.btn:hover{
+  background:rgba(216,178,124,.13);
+  transform:translateY(-2px);
+}
+
+.fade{
+  opacity:0;
+  transform:translateY(25px);
+  transition:1s ease;
+}
+
+.fade.show{
+  opacity:1;
+  transform:none;
+}
+
+
+/* =========================================
+   MUSIC
+========================================= */
+
+#music-section{
+  min-height:auto;
+  padding:70px 24px 55px;
+
+  background:
+    radial-gradient(
+      circle at center,
+      rgba(82,38,48,.65),
+      rgba(18,13,15,.95) 70%
+    );
+}
+
+.music-card{
+  width:min(760px,100%);
+  margin:auto;
+  padding:30px;
+
+  border:1px solid var(--line);
+  border-radius:25px;
+
+  background:rgba(255,255,255,.035);
+
+  box-shadow:
+    0 25px 80px rgba(0,0,0,.35);
+}
+
+.music-title{
+  font-family:"Cormorant Garamond",serif;
+  font-size:38px;
+  margin-top:12px;
+}
+
+.music-instruction{
+  max-width:570px;
+  margin:15px auto 25px;
+  font-size:15px;
+}
+
+.spotify-frame{
+  overflow:hidden;
+  border-radius:12px;
+
+  box-shadow:
+    0 15px 45px rgba(0,0,0,.35);
+}
+
+.scroll-note{
+  margin-top:25px;
+  font-size:12px;
+  letter-spacing:.08em;
+  color:var(--muted);
+}
+
+
+/* =========================================
+   ENVELOPE
+========================================= */
+
+#intro{
+  min-height:100vh;
+}
+
+.envelope-wrap{
+  margin:45px auto 0;
+  position:relative;
+  width:min(360px,85vw);
+  height:245px;
+  perspective:900px;
+}
+
+.envelope{
+  position:absolute;
+  inset:0;
+
+  background:#eee0d2;
+
+  border-radius:8px;
+
+  box-shadow:
+    0 25px 80px rgba(0,0,0,.45);
+
+  cursor:pointer;
+  overflow:hidden;
+}
+
+.envelope:before,
+.envelope:after{
+  content:"";
+  position:absolute;
+  bottom:0;
+  width:0;
+  height:0;
+  border-style:solid;
+  z-index:2;
+}
+
+.envelope:before{
+  left:0;
+  border-width:0 180px 130px 0;
+  border-color:
+    transparent
+    #d9c2b2
+    transparent
+    transparent;
+}
+
+.envelope:after{
+  right:0;
+  border-width:130px 180px 0 0;
+  border-color:
+    #e5cdbd
+    transparent
+    transparent
+    transparent;
+}
+
+.flap{
+  position:absolute;
+  top:0;
+  left:0;
+
+  width:0;
+  height:0;
+
+  border-left:180px solid transparent;
+  border-right:180px solid transparent;
+  border-top:130px solid #f3dfcf;
+
+  z-index:4;
+
+  transform-origin:top;
+  transition:1s;
+}
+
+.seal{
+  position:absolute;
+  z-index:6;
+
+  left:50%;
+  top:52%;
+
+  transform:
+    translate(-50%,-50%);
+
+  width:54px;
+  height:54px;
+
+  border-radius:50%;
+
+  background:#9e555f;
+  color:white;
+
+  display:grid;
+  place-items:center;
+
+  font-size:22px;
+
+  box-shadow:
+    0 5px 20px #0004;
+
+  transition:.5s;
+}
+
+.letter-peek{
+  position:absolute;
+  z-index:1;
+
+  left:7%;
+  top:12%;
+
+  width:86%;
+  height:75%;
+
+  background:#fff8ef;
+  color:#5a4542;
+
+  padding:30px;
+
+  text-align:left;
+
+  transition:1s;
+}
+
+.envelope.open .flap{
+  transform:rotateX(180deg);
+  z-index:1;
+}
+
+.envelope.open .seal{
+  opacity:0;
+
+  transform:
+    translate(-50%,-50%)
+    scale(.3);
+}
+
+.envelope.open .letter-peek{
+  transform:translateY(-45px);
+
+  box-shadow:
+    0 15px 30px #0003;
+}
+
+
+/* =========================================
+   CARDS
+========================================= */
+
+.cards{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:16px;
+  margin-top:45px;
+}
+
+.card{
+  min-height:230px;
+
+  padding:26px;
+
+  border:1px solid var(--line);
+  border-radius:18px;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255,255,255,.055),
+      rgba(255,255,255,.015)
+    );
+
+  cursor:pointer;
+
+  transition:.35s;
+
+  position:relative;
+  overflow:hidden;
+}
+
+.card:hover{
+  transform:translateY(-7px);
+
+  border-color:
+    rgba(216,178,124,.5);
+}
+
+.card .icon{
+  font-size:30px;
+  margin-bottom:35px;
+}
+
+.card p{
+  font-size:14px;
+  margin-bottom:0;
+}
+
+.card .more{
+  position:absolute;
+  right:20px;
+  bottom:18px;
+
+  color:var(--gold);
+  font-size:12px;
+}
+
+
+/* =========================================
+   MODAL
+========================================= */
+
+.modal{
+  position:fixed;
+  inset:0;
+
+  background:
+    rgba(8,5,6,.8);
+
+  backdrop-filter:blur(12px);
+
+  display:none;
+
+  align-items:center;
+  justify-content:center;
+
+  padding:20px;
+
+  z-index:20;
+}
+
+.modal.show{
+  display:flex;
+}
+
+.modal-box{
+  max-width:560px;
+
+  background:#211418;
+
+  border:1px solid var(--line);
+  border-radius:22px;
+
+  padding:40px;
+
+  position:relative;
+
+  box-shadow:
+    0 30px 100px rgba(0,0,0,.5);
+}
+
+.close{
+  position:absolute;
+
+  right:18px;
+  top:14px;
+
+  background:none;
+  border:0;
+
+  color:var(--muted);
+
+  font-size:25px;
+
+  cursor:pointer;
+}
+
+
+/* =========================================
+   TAP REVEAL
+   THE WHOLE BOX IS CENTERED
+========================================= */
+
+#tap-section{
+  width:100%;
+  min-height:100vh;
+
+  padding:90px 24px;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+#tap-section .container{
+  width:100%;
+  max-width:1050px;
+
+  margin:0 auto;
+
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+
+#tap-section .center{
+  width:100%;
+  text-align:center;
+}
+
+
+/* ACTUAL BOX */
+
+.tap-reveal{
+  position:relative;
+
+  width:100%;
+  max-width:900px;
+
+  min-height:520px;
+
+  margin:45px auto 0;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  overflow:hidden;
+
+  cursor:pointer;
+
+  border:1px solid var(--line);
+  border-radius:28px;
+
+  background:
+    radial-gradient(
+      circle at center,
+      rgba(201,133,142,.10),
+      rgba(255,255,255,.015) 55%
+    );
+
+  box-shadow:
+    0 25px 90px rgba(0,0,0,.25);
+
+  align-self:center;
+}
+
+
+/* =========================================
+   CONTENT INSIDE BOX
+========================================= */
+
+.reveal-content{
+  position:absolute;
+
+  width:100%;
+  max-width:650px;
+
+  left:50%;
+  top:50%;
+
+  transform:
+    translate(-50%,-50%);
+
+  z-index:5;
+
+  padding:40px 25px;
+
+  text-align:center;
+}
+
+
+/* =========================================
+   FLOATING HEART
+========================================= */
+
+.reveal-heart{
+  position:absolute;
+
+  left:50%;
+  top:50%;
+
+  z-index:2;
+
+  font-size:90px;
+
+  color:var(--rose);
+
+  transform:
+    translate(-50%,-50%);
+
+  transition:
+    left .85s cubic-bezier(.2,.8,.2,1),
+    top .85s cubic-bezier(.2,.8,.2,1),
+    transform .85s cubic-bezier(.2,.8,.2,1),
+    opacity .5s ease;
+
+  pointer-events:none;
+
+  text-shadow:
+    0 10px 40px
+    rgba(201,133,142,.25);
+}
+
+
+/* =========================================
+   REVEAL MESSAGE
+========================================= */
+
+#revealMessage{
+  width:100%;
+
+  min-height:125px;
+
+  display:flex;
+
+  align-items:center;
+  justify-content:center;
+
+  text-align:center;
+
+  font-family:
+    "Cormorant Garamond",
+    serif;
+
+  font-size:
+    clamp(22px,4vw,31px);
+
+  line-height:1.6;
+
+  color:var(--paper);
+
+  padding:0 10px;
+
+  margin:0 auto;
+
+  transition:
+    opacity .35s ease,
+    transform .35s ease;
+}
+
+#revealMessage.message-visible{
+  opacity:1;
+
+  transform:none;
+}
+
+.reveal-counter{
+  width:100%;
+
+  margin-top:20px;
+
+  text-align:center;
+
+  font-size:11px;
+
+  letter-spacing:.25em;
+
+  color:var(--gold);
+
+  text-transform:uppercase;
+}
+
+.reveal-hint{
+  width:100%;
+
+  margin-top:12px;
+
+  text-align:center;
+
+  color:var(--muted);
+
+  font-size:13px;
+}
+
+
+/* =========================================
+   THEN / NOW
+========================================= */
+
+.compare{
+  display:grid;
+
+  grid-template-columns:
+    1fr 80px 1fr;
+
+  align-items:stretch;
+
+  margin-top:55px;
+}
+
+.panel{
+  padding:38px;
+
+  border:1px solid var(--line);
+  border-radius:20px;
+
+  background:
+    rgba(255,255,255,.025);
+}
+
+.panel h3{
+  margin-bottom:20px;
+}
+
+.panel ul{
+  padding:0;
+  margin:0;
+
+  list-style:none;
+
+  color:var(--muted);
+
+  line-height:2.2;
+}
+
+.panel li:before{
+  content:"•";
+
+  color:var(--rose);
+
+  margin-right:10px;
+}
+
+.arrow{
+  display:grid;
+
+  place-items:center;
+
+  font-size:30px;
+
+  color:var(--gold);
+}
+
+
+/* =========================================
+   ROUTINE
+========================================= */
+
+.routine{
+  display:grid;
+
+  grid-template-columns:
+    repeat(4,1fr);
+
+  gap:14px;
+
+  margin-top:50px;
+}
+
+.day{
+  padding:28px 20px;
+
+  border-left:
+    1px solid var(--gold);
+
+  background:
+    rgba(255,255,255,.025);
+}
+
+.day strong{
+  display:block;
+
+  font-size:12px;
+
+  letter-spacing:.15em;
+
+  color:var(--gold);
+
+  margin-bottom:14px;
+}
+
+.day span{
+  font-family:"Cormorant Garamond";
+
+  font-size:25px;
+}
+
+
+/* =========================================
+   LETTER
+========================================= */
+
+.letter-section{
+  background:
+    linear-gradient(
+      180deg,
+      #160d10,
+      #f5eee5 34%,
+      #f5eee5 100%
+    );
+
+  color:var(--ink);
+}
+
+.letter-card{
+  max-width:850px;
+
+  margin:auto;
+
+  background:#fffaf2;
+
+  color:var(--ink);
+
+  padding:
+    clamp(30px,7vw,75px);
+
+  box-shadow:
+    0 30px 100px
+    rgba(0,0,0,.3);
+
+  border-radius:3px;
+
+  position:relative;
+}
+
+.letter-card:before{
+  content:"";
+
+  position:absolute;
+
+  inset:14px;
+
+  border:
+    1px solid
+    rgba(80,50,40,.12);
+
+  pointer-events:none;
+}
+
+.letter-card p{
+  color:#594744;
+
+  font-family:
+    "Cormorant Garamond",
+    serif;
+
+  font-size:21px;
+
+  line-height:1.75;
+}
+
+.letter-card .script{
+  font-size:45px;
+}
+
+
+/* =========================================
+   PROMISES
+========================================= */
+
+.promise-grid{
+  display:grid;
+
+  grid-template-columns:
+    repeat(4,1fr);
+
+  gap:18px;
+
+  margin-top:50px;
+}
+
+.promise{
+  padding:30px 20px;
+
+  border-top:
+    1px solid var(--gold);
+
+  text-align:center;
+
+  transition:.3s;
+}
+
+.promise:hover{
+  transform:translateY(-6px);
+}
+
+.promise b{
+  font-family:
+    "Cormorant Garamond";
+
+  font-size:30px;
+
+  font-weight:500;
+}
+
+.promise p{
+  font-size:13px;
+}
+
+
+/* =========================================
+   FINAL
+========================================= */
+
+#final{
+  min-height:110vh;
+
+  background:
+    radial-gradient(
+      circle at center,
+      #351c23 0,
+      #120d0f 58%
+    );
+}
+
+.heart{
+  font-size:60px;
+
+  animation:
+    heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat{
+
+  0%,100%{
+    transform:scale(1);
+  }
+
+  15%{
+    transform:scale(1.15);
+  }
+
+  30%{
+    transform:scale(1);
+  }
+
+}
+
+.final-note{
+  max-width:650px;
+
+  margin:35px auto;
+
+  color:var(--muted);
+
+  font-size:17px;
+}
+
+.signature{
+  font-family:"Parisienne";
+
+  font-size:55px;
+
+  color:var(--rose);
+
+  margin-top:25px;
+}
+
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media(max-width:800px){
+
+  .cards,
+  .routine,
+  .promise-grid{
+    grid-template-columns:
+      1fr 1fr;
+  }
+
+  .compare{
+    grid-template-columns:
+      1fr;
+
+    gap:15px;
+  }
+
+  .arrow{
+    transform:rotate(90deg);
+
+    height:30px;
+  }
+
+  .envelope-wrap{
+    height:210px;
+  }
+
+  .flap{
+    border-left-width:43vw;
+    border-right-width:43vw;
+    border-top-width:110px;
+  }
+
+  .envelope:before{
+    border-width:
+      0 43vw 110px 0;
+  }
+
+  .envelope:after{
+    border-width:
+      110px 43vw 0 0;
+  }
+
+  .music-card{
+    padding:20px;
+  }
+
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media(max-width:500px){
+
+  section{
+    padding:70px 17px;
+  }
+
+  .cards,
+  .routine,
+  .promise-grid{
+    grid-template-columns:1fr;
+  }
+
+  .letter-card p{
+    font-size:19px;
+  }
+
+  .letter-card{
+    padding:30px 24px;
+  }
+
+  #tap-section{
+    padding:70px 17px;
+  }
+
+  #tap-section .container{
+    width:100%;
+  }
+
+  .tap-reveal{
+    width:100%;
+    max-width:none;
+
+    min-height:480px;
+
+    margin-left:auto;
+    margin-right:auto;
+  }
+
+  .reveal-content{
+    width:92%;
+
+    padding:30px 15px;
+  }
+
+  #revealMessage{
+    font-size:22px;
+
+    padding:0 5px;
+  }
+
+  .reveal-heart{
+    font-size:75px;
+  }
+
+}
+
+
+/* =========================================
+   VERY SMALL SCREENS
+========================================= */
+
+@media(max-width:360px){
+
+  #tap-section{
+    padding-left:12px;
+    padding-right:12px;
+  }
+
+  .tap-reveal{
+    border-radius:22px;
+  }
+
+  .reveal-content{
+    width:96%;
+  }
+
+  #revealMessage{
+    font-size:20px;
+  }
+
+}
+
+</style>
+</head>
+
+<body>
+
+
+<!-- =========================================
+     BACKGROUND STARS
+========================================= -->
+
+<div id="stars"></div>
+
+
+<!-- =========================================
+     MUSIC — FIRST THING SHE SEES
+========================================= -->
+
+<section id="music-section">
+
+  <div class="container center">
+
+    <div class="music-card fade">
+
+      <div class="eyebrow">
+        Before you read anything
+      </div>
+
+      <div class="music-title">
+        Play this for me, Hon.
+      </div>
+
+      <p class="music-instruction">
+
+        I picked this song because there are some things
+        I can't explain as well as music can.
+
+        <br><br>
+
+        <strong style="color:var(--paper)">
+          Press play, then start reading.
+        </strong>
+
+      </p>
+
+      <div class="spotify-frame">
+
+        <iframe
+          data-testid="embed-iframe"
+          style="border-radius:12px"
+          src="https://open.spotify.com/embed/track/7rpQzmMwS1yW1f0oWxBS9z?utm_source=generator&si=ace5ce28a5fb4eca"
+          width="100%"
+          height="352"
+          frameborder="0"
+          allowfullscreen=""
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+          loading="lazy">
+        </iframe>
+
+      </div>
+
+      <div class="scroll-note">
+        ♡ When you're ready, scroll down.
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =========================================
+     INTRO
+========================================= -->
+
+<section id="intro">
+
+  <div class="container center">
+
+    <div class="eyebrow fade">
+      A little something for you
+    </div>
+
+    <div style="height:18px"></div>
+
+    <h1 class="fade">
+      For my Hon
+    </h1>
+
+    <div class="script fade">
+      because some things deserve more than a text
+    </div>
+
+    <div class="envelope-wrap fade">
+
+      <div class="envelope" id="envelope">
+
+        <div class="letter-peek">
+
+          <div
+            class="eyebrow"
+            style="color:#9e555f">
+
+            To my favorite person
+
+          </div>
+
+          <h3 style="margin-top:10px">
+            Thank you for one more chapter.
+          </h3>
+
+          <p style="font-size:13px;line-height:1.5">
+            Open this when you're ready.
+          </p>
+
+        </div>
+
+        <div class="flap"></div>
+
+        <div class="seal">
+          ♥
+        </div>
+
+      </div>
+
+    </div>
+
+    <button
+      class="btn fade"
+      id="openBtn">
+
+      Open this, Hon ♡
+
+    </button>
+
+  </div>
+
+</section>
+
+
+<!-- =========================================
+     ACCEPTING WHAT HAPPENED
+========================================= -->
+
+<section>
+
+  <div class="container">
+
+    <div class="eyebrow fade">
+      Before anything else
+    </div>
+
+    <h2
+      class="fade"
+      style="margin-top:15px">
+
+      I know I can't<br>
+      <i>change what happened.</i>
+
+    </h2>
+
+    <p
+      class="fade"
+      style="
+        max-width:650px;
+        font-size:18px;
+        margin-top:30px;
+      ">
+
+      But I can choose what I do with the chance you gave me.
+      This isn't a promise that everything will suddenly be perfect.
+      It's a thank you for letting us try again.
+
+    </p>
+
+  </div>
+
+</section>
+
+
+<!-- =========================================
+     THINGS I ALMOST TOOK FOR GRANTED
+========================================= -->
+
+<section>
+
+  <div class="container">
+
+    <div class="center">
+
+      <div class="eyebrow fade">
+        Things I almost took for granted
+      </div>
+
+      <h2
+        class="fade"
+        style="margin-top:15px">
+
+        You.
+
+      </h2>
+
+      <p
+        class="fade"
+        style="
+          max-width:650px;
+          margin:20px auto;
+        ">
+
+        Tap each one.
+
+      </p>
+
+    </div>
+
+    <div class="cards">
+
+
+      <div
+        class="card fade"
+        data-title="Your patience"
+        data-text="You didn't have to give me another chance. You chose to. I know that choice came with hurt and uncertainty, and I will never treat it like something I was entitled to.">
+
+        <div class="icon">
+          ♡
+        </div>
+
+        <h3>
+          Your patience
+        </h3>
+
+        <p>
+          You gave us room to try again.
+        </p>
+
+        <span class="more">
+          open →
+        </span>
+
+      </div>
+
+
+      <div
+        class="card fade"
+        data-title="Our little routines"
+        data-text="The ordinary things we do together are some of the things I treasure most. I want to stop waiting for life to happen and start being someone who helps create the moments we remember.">
+
+        <div class="icon">
+          ⌂
+        </div>
+
+        <h3>
+          Our routines
+        </h3>
+
+        <p>
+          The little things matter.
+        </p>
+
+        <span class="more">
+          open →
+        </span>
+
+      </div>
+
+
+      <div
+        class="card fade"
+        data-title="Your trust"
+        data-text="I understand now that trust isn't something I should assume I'll always have. It is something I have to protect through the choices I make, especially when you're not there to see them.">
+
+        <div class="icon">
+          ✦
+        </div>
+
+        <h3>
+          Your trust
+        </h3>
+
+        <p>
+          Something I want to earn every day.
+        </p>
+
+        <span class="more">
+          open →
+        </span>
+
+      </div>
+
+
+      <div
+        class="card fade"
+        data-title="Our second beginning"
+        data-text="We're not pretending nothing happened. We're learning from it and building something healthier from here. I want this chapter to be about the things we choose to do differently.">
+
+        <div class="icon">
+          ↻
+        </div>
+
+        <h3>
+          Our second beginning
+        </h3>
+
+        <p>
+          A chance I won't take lightly.
+        </p>
+
+        <span class="more">
+          open →
+        </span>
+
+      </div>
+
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =========================================
+     TAP REVEAL
+========================================= -->
+
+<section id="tap-section">
+
+  <div class="container">
+
+    <div class="center">
+
+      <div class="eyebrow fade">
+        Something I want you to know
+      </div>
+
+      <h2
+        class="fade"
+        style="margin-top:15px">
+
+        There's more.
+
+      </h2>
+
+      <p
+        class="fade"
+        style="
+          max-width:620px;
+          margin:20px auto 0;
+        ">
+
+        I could have written these all at once...
+        but I wanted you to discover them
+        one at a time.
+
+      </p>
+
+    </div>
+
+
+    <!-- THE ENTIRE BOX IS CENTERED -->
+
+    <div
+      class="tap-reveal fade"
+      id="revealArea">
+
+
+      <!-- MOVING HEART -->
+
+      <div
+        class="reveal-heart"
+        id="revealHeart">
+
+        ♥
+
+      </div>
+
+
+      <!-- CENTERED CONTENT -->
+
+      <div class="reveal-content">
+
+        <div
+          class="eyebrow"
+          style="margin-bottom:15px">
+
+          Tap anywhere
+
+        </div>
+
+        <div
+          id="revealMessage"
+          class="message-visible">
+
+          There's something I want you to hear.
+
+        </div>
+
+        <div
+          class="reveal-counter"
+          id="revealCounter">
+
+          0 / 5
+
+        </div>
+
+        <div
+          class="reveal-hint"
+          id="revealHint">
+
+          Tap to continue.
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =========================================
+     THEN / NOW
+========================================= -->
+
+<section>
+
+  <div class="container">
+
+    <div class="eyebrow fade">
+      What I'm learning
+    </div>
+
+    <h2
+      class="fade"
+      style="margin-top:15px">
+
+      Then → Now
+
+    </h2>
+
+    <div class="compare">
+
+
+      <div class="panel fade">
+
+        <h3>
+          Then
+        </h3>
+
+        <ul>
+
+          <li>
+            Waiting for you to initiate
+          </li>
+
+          <li>
+            Waiting to be told what needs doing
+          </li>
+
+          <li>
+            Putting things off
+          </li>
+
+          <li>
+            Taking ordinary moments for granted
+          </li>
+
+        </ul>
+
+      </div>
+
+
+      <div class="arrow fade">
+        →
+      </div>
+
+
+      <div class="panel fade">
+
+        <h3>
+          Now
+        </h3>
+
+        <ul>
+
+          <li>
+            I want to initiate
+          </li>
+
+          <li>
+            I want to notice and help
+          </li>
+
+          <li>
+            I want to take responsibility
+          </li>
+
+          <li>
+            I want to intentionally build our life
+          </li>
+
+        </ul>
+
+      </div>
+
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =========================================
+     ROUTINE
+========================================= -->
+
+<section>
+
+  <div class="container">
+
+    <div class="center">
+
+      <div class="eyebrow fade">
+        Our new little rhythm
+      </div>
+
+      <h2
+        class="fade"
+        style="margin-top:15px">
+
+        Choosing each other<br>
+        in ordinary days.
+
+      </h2>
+
+    </div>
+
+
+    <div class="routine">
+
+
+      <div class="day fade">
+
+        <strong>
+          EVERY DAY
+        </strong>
+
+        <span>
+          ♡ Check in
+        </span>
+
+        <p>
+          Listen. Talk. Be present.
+        </p>
+
+      </div>
+
+
+      <div class="day fade">
+
+        <strong>
+          AT HOME
+        </strong>
+
+        <span>
+          ⌂ Take initiative
+        </span>
+
+        <p>
+          Notice what needs doing and do it.
+        </p>
+
+      </div>
+
+
+      <div class="day fade">
+
+        <strong>
+          OUR TIME
+        </strong>
+
+        <span>
+          ✦ Make plans
+        </span>
+
+        <p>
+          Don't always wait for you to decide.
+        </p>
+
+      </div>
+
+
+      <div class="day fade">
+
+        <strong>
+          OUR FUTURE
+        </strong>
+
+        <span>
+          ∞ Be responsible
+        </span>
+
+        <p>
+          Work on our finances and our goals.
+        </p>
+
+      </div>
+
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =========================================
+     LETTER
+========================================= -->
+
+<section class="letter-section">
+
+  <div class="container">
+
+    <div class="letter-card fade">
+
+      <div
+        class="eyebrow"
+        style="color:#9e555f">
+
+        A letter to my Hon
+
+      </div>
+
+      <h2 style="margin-top:15px">
+
+        Thank you<br>
+        for staying.
+
+      </h2>
+
+      <p>
+        Hon,
+      </p>
+
+      <p>
+
+        I know no letter could ever fully express
+        how grateful I am that you chose to give
+        me another chance.
+
+        After everything that happened,
+        I know I didn't deserve an easy forgiveness,
+        and I know rebuilding your trust will take time.
+
+      </p>
+
+      <p>
+
+        But you still chose to stay.
+        You still chose to try.
+
+        And I don't think I'll ever take that
+        for granted.
+
+      </p>
+
+      <p>
+
+        These past few days have meant so much to me.
+
+        We've changed our routines,
+        we've talked more,
+        we've been more intentional with each other,
+
+        and somehow, even after everything,
+        we're finding our way back to each other.
+
+      </p>
+
+      <p>
+
+        I'm learning that loving you isn't just about
+        saying "I love you."
+
+        It's about showing up.
+
+        It's about taking initiative,
+        helping without being asked,
+        making time for you,
+        being responsible with our future,
+
+        and making you feel safe even when
+        you're not beside me.
+
+      </p>
+
+      <p>
+
+        I know I can't erase what happened.
+
+        I can't ask you to forget it.
+
+        And I don't want to pretend that everything
+        can magically go back to how it was.
+
+      </p>
+
+      <p>
+
+        What I can do is make sure that from
+        this point forward,
+
+        my actions give you fewer reasons
+        to doubt me
+
+        and more reasons to believe in me.
+
+      </p>
+
+      <p>
+        Thank you for giving me another chance, Hon.
+      </p>
+
+      <p>
+        Thank you for still seeing something in me
+        when I gave you a reason not to.
+      </p>
+
+      <p>
+        Thank you for choosing to try again with me.
+      </p>
+
+      <p>
+
+        I promise I won't treat this second chance
+        as something I was entitled to.
+
+        I'll treat it as something precious
+        that you gave me.
+
+      </p>
+
+      <p>
+
+        I don't know exactly what the future
+        will look like,
+
+        but I know what I want to keep choosing.
+
+      </p>
+
+      <p>
+        <strong>
+          You.
+        </strong>
+      </p>
+
+      <p>
+
+        I love you, Hon.
+
+        And this time,
+        I want to show you —
+        not just tell you. ❤️
+
+      </p>
+
+      <div class="script">
+        Always, me.
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =========================================
+     PROMISES
+========================================= -->
+
+<section>
+
+  <div class="container">
+
+    <div class="center">
+
+      <div class="eyebrow fade">
+        What I want you to feel
+      </div>
+
+      <h2
+        class="fade"
+        style="margin-top:15px">
+
+        Not just hear.
+
+      </h2>
+
+    </div>
+
+
+    <div class="promise-grid">
+
+
+      <div class="promise fade">
+
+        <b>
+          SAFE
+        </b>
+
+        <p>
+          You shouldn't have to wonder
+          if I'm choosing you.
+        </p>
+
+      </div>
+
+
+      <div class="promise fade">
+
+        <b>
+          LOVED
+        </b>
+
+        <p>
+          Not just through words,
+          but through the little things I do.
+        </p>
+
+      </div>
+
+
+      <div class="promise fade">
+
+        <b>
+          VALUED
+        </b>
+
+        <p>
+          Your effort,
+          your patience,
+          your presence.
+        </p>
+
+      </div>
+
+
+      <div class="promise fade">
+
+        <b>
+          CHOSEN
+        </b>
+
+        <p>
+          Not because I have to.
+          Because I want to.
+        </p>
+
+      </div>
+
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =========================================
+     FINAL
+========================================= -->
+
+<section id="final">
+
+  <div class="container center">
+
+    <div class="heart fade">
+      ♥
+    </div>
+
+    <div
+      class="eyebrow fade"
+      style="margin-top:30px">
+
+      One last thing
+
+    </div>
+
+    <h2
+      class="fade"
+      style="margin-top:18px">
+
+      I don't want to spend this second chance<br>
+      trying to prove I'm not the person I was.
+
+    </h2>
+
+    <p class="final-note fade">
+
+      I want to spend it becoming the person
+      you deserve.
+
+      I know that takes time.
+      I know it takes consistency.
+
+      And I know I have to show you through
+      the ordinary days,
+
+      not just beautiful words.
+
+    </p>
+
+    <div
+      class="fade"
+      style="margin-top:45px">
+
+      <div class="script">
+        I choose you, Hon.
+      </div>
+
+      <p style="margin-top:8px">
+
+        Today. Tomorrow.
+        And in all the ordinary days in between.
+
+      </p>
+
+      <div class="signature">
+        Love, Lei
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =========================================
+     MODAL
+========================================= -->
+
+<div
+  class="modal"
+  id="modal">
+
+  <div class="modal-box">
+
+    <button
+      class="close"
+      id="close">
+
+      ×
+
+    </button>
+
+    <div
+      class="eyebrow"
+      style="color:var(--gold)">
+
+      For my Hon
+
+    </div>
+
+    <h2
+      id="modalTitle"
+      style="margin-top:10px">
+    </h2>
+
+    <p id="modalText">
+    </p>
+
+  </div>
+
+</div>
+
+
+<!-- =========================================
+     JAVASCRIPT
+========================================= -->
+
+<script>
+
+
+/* =========================================
+   STARS
+========================================= */
+
+const stars =
+document.getElementById("stars");
+
+for(let i=0;i<85;i++){
+
+  const s =
+  document.createElement("div");
+
+  s.className="star";
+
+  s.style.left =
+    Math.random()*100+"%";
+
+  s.style.top =
+    Math.random()*100+"%";
+
+  s.style.animationDelay =
+    Math.random()*3+"s";
+
+  stars.appendChild(s);
+
+}
+
+
+/* =========================================
+   SCROLL REVEAL
+========================================= */
+
+const observer =
+new IntersectionObserver(
+  entries=>{
+
+    entries.forEach(entry=>{
+
+      if(entry.isIntersecting){
+
+        entry.target.classList.add("show");
+
+      }
+
+    });
+
+  },
+  {
+    threshold:.14
+  }
+);
+
+
+document
+.querySelectorAll(".fade")
+.forEach(el=>{
+  observer.observe(el);
+});
+
+
+/* =========================================
+   ENVELOPE
+========================================= */
+
+const envelope =
+document.getElementById("envelope");
+
+const openBtn =
+document.getElementById("openBtn");
+
+
+function openEnvelope(){
+
+  envelope.classList.add("open");
+
+  openBtn.textContent =
+    "Scroll down, Hon ↓";
+
+  openBtn.onclick=()=>{
+
+    document
+    .querySelector("#intro")
+    .nextElementSibling
+    .scrollIntoView({
+      behavior:"smooth"
+    });
+
+  };
+
+}
+
+
+envelope.addEventListener(
+  "click",
+  openEnvelope
+);
+
+openBtn.addEventListener(
+  "click",
+  openEnvelope
+);
+
+
+/* =========================================
+   CARDS
+========================================= */
+
+const modal =
+document.getElementById("modal");
+
+document
+.querySelectorAll(".card")
+.forEach(card=>{
+
+  card.addEventListener(
+    "click",
+    ()=>{
+
+      document
+      .getElementById("modalTitle")
+      .textContent =
+        card.dataset.title;
+
+      document
+      .getElementById("modalText")
+      .textContent =
+        card.dataset.text;
+
+      modal.classList.add("show");
+
+    }
+  );
+
+});
+
+
+document
+.getElementById("close")
+.onclick=()=>{
+
+  modal.classList.remove("show");
+
+};
+
+
+modal.addEventListener(
+  "click",
+  event=>{
+
+    if(event.target===modal){
+
+      modal.classList.remove(
+        "show"
+      );
+
+    }
+
+  }
+);
+
+
+/* =========================================
+   TAP REVEAL
+========================================= */
+
+const revealArea =
+document.getElementById(
+  "revealArea"
+);
+
+const revealMessage =
+document.getElementById(
+  "revealMessage"
+);
+
+const revealCounter =
+document.getElementById(
+  "revealCounter"
+);
+
+const revealHint =
+document.getElementById(
+  "revealHint"
+);
+
+const revealHeart =
+document.getElementById(
+  "revealHeart"
+);
+
+
+const revealMessages=[
+
+  "Thank you for giving me another chance.",
+
+  "Thank you for still choosing us after everything.",
+
+  "Thank you for being patient while I learn to do better.",
+
+  "Thank you for believing that I can become better than the person I was.",
+
+  "And most of all, thank you for still being here with me."
+
+];
+
+
+const revealHints=[
+
+  "There is something else here…",
+
+  "Keep going, Hon.",
+
+  "One more thought I wanted you to hear.",
+
+  "Almost there…",
+
+  "That's everything I wanted to tell you. ♡"
+
+];
+
+
+const heartPositions=[
+
+  {
+    x:-180,
+    y:-100,
+    r:-15
+  },
+
+  {
+    x:180,
+    y:-70,
+    r:12
+  },
+
+  {
+    x:-170,
+    y:110,
+    r:8
+  },
+
+  {
+    x:175,
+    y:100,
+    r:-10
+  },
+
+  {
+    x:0,
+    y:-170,
+    r:5
+  }
+
+];
+
+
+let revealIndex=0;
+
+
+function revealNext(){
+
+  if(
+    revealIndex >=
+    revealMessages.length
+  ){
+    return;
+  }
+
+
+  /*
+    Increment immediately.
+    This fixes the old 1/5 → 2 taps problem.
+  */
+
+  revealIndex++;
+
+
+  /*
+    Update counter on the SAME tap.
+  */
+
+  revealCounter.textContent =
+    revealIndex +
+    " / " +
+    revealMessages.length;
+
+
+  /*
+    Fade message out.
+  */
+
+  revealMessage.classList.remove(
+    "message-visible"
+  );
+
+
+  /*
+    Restart animation.
+  */
+
+  void revealMessage.offsetWidth;
+
+
+  /*
+    Display the correct message.
+  */
+
+  revealMessage.textContent =
+    revealMessages[
+      revealIndex-1
+    ];
+
+
+  revealMessage.classList.add(
+    "message-visible"
+  );
+
+
+  /*
+    Change instruction.
+  */
+
+  revealHint.textContent =
+    revealHints[
+      revealIndex-1
+    ];
+
+
+  /*
+    Move heart.
+  */
+
+  const position =
+    heartPositions[
+      revealIndex-1
+    ];
+
+
+  if(position){
+
+    revealHeart.style.transform =
+      `translate(
+        calc(-50% + ${position.x}px),
+        calc(-50% + ${position.y}px)
+      )
+      rotate(${position.r}deg)`;
+
+    revealHeart.style.opacity=".55";
+
+  }
+
+
+  /*
+    Finish.
+  */
+
+  if(
+    revealIndex ===
+    revealMessages.length
+  ){
+
+    revealHint.textContent =
+      "You found all five. ♡";
+
+  }
+
+}
+
+
+revealArea.addEventListener(
+  "click",
+  revealNext
+);
+
+
+/* =========================================
+   ESCAPE CLOSE MODAL
+========================================= */
+
+document.addEventListener(
+  "keydown",
+  event=>{
+
+    if(event.key==="Escape"){
+
+      modal.classList.remove(
+        "show"
+      );
+
+    }
+
+  }
+);
+
+</script>
+
+</body>
+</html>
